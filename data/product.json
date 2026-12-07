@@ -1,0 +1,194 @@
+[
+  {
+    "name": "Apex Smartphone Pro 15",
+    "description": "6.7-inch OLED display, 50MP triple camera system, 256GB storage, and all-day battery life with fast charging.",
+    "price": 799,
+    "stock": 25,
+    "category": "electronics",
+    "subCategory": "mobile",
+    "brand": "ApexTech",
+    "images": [
+      "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800&auto=format&fit=crop"
+    ],
+    "variants": ["128GB Black", "256GB Silver", "256GB Titanium"],
+    "rating": 4.7,
+    "numReviews": 0,
+    "isActive": true
+  },
+  {
+    "name": "Nova Lite 5G Phone",
+    "description": "Sleek 5G smartphone with 120Hz AMOLED screen, 8GB RAM, and dual stereo speakers.",
+    "price": 399,
+    "stock": 40,
+    "category": "electronics",
+    "subCategory": "mobile",
+    "brand": "Nova",
+    "images": [
+      "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=800&auto=format&fit=crop"
+    ],
+    "variants": ["128GB Midnight", "128GB Sky Blue"],
+    "rating": 4.4,
+    "numReviews": 0,
+    "isActive": true
+  },
+  {
+    "name": "ZenBook Air 14 Laptop",
+    "description": "Ultra-thin aluminum laptop powered by an 8-core processor, 16GB RAM, and 512GB NVMe SSD.",
+    "price": 1099,
+    "stock": 14,
+    "category": "electronics",
+    "subCategory": "laptops",
+    "brand": "ApexTech",
+    "images": [
+      "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800&auto=format&fit=crop"
+    ],
+    "variants": ["16GB / 512GB Space Gray", "16GB / 1TB Silver"],
+    "rating": 4.8,
+    "numReviews": 0,
+    "isActive": true
+  },
+  {
+    "name": "StudioBeat Wireless Headphones",
+    "description": "Active noise-cancelling over-ear headphones with 40-hour battery life and rich studio sound.",
+    "price": 249,
+    "stock": 30,
+    "category": "electronics",
+    "subCategory": "audio",
+    "brand": "SoundWave",
+    "images": [
+      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop"
+    ],
+    "variants": ["Matte Black", "Warm Sand"],
+    "rating": 4.6,
+    "numReviews": 0,
+    "isActive": true
+  },
+  {
+    "name": "Pulse ANC Earbuds",
+    "description": "Compact true wireless earbuds with adaptive ANC, IPX5 water resistance, and wireless charging case.",
+    "price": 129,
+    "stock": 4,
+    "category": "electronics",
+    "subCategory": "audio",
+    "brand": "SoundWave",
+    "images": [
+      "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=800&auto=format&fit=crop"
+    ],
+    "variants": ["Graphite", "Pearl White"],
+    "rating": 4.3,
+    "numReviews": 0,
+    "isActive": true
+  },
+  {
+    "name": "Classic Oxford Cotton Shirt",
+    "description": "Breathable 100% combed cotton Oxford shirt tailored for both casual and office wear.",
+    "price": 49,
+    "stock": 50,
+    "category": "fashion",
+    "subCategory": "mens",
+    "brand": "UrbanThread",
+    "images": [
+      "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=800&auto=format&fit=crop"
+    ],
+    "variants": ["S / White", "M / White", "L / Light Blue", "XL / Navy"],
+    "rating": 4.5,
+    "numReviews": 0,
+    "isActive": true
+  },
+  {
+    "name": "Everyday Relaxed Denim Jacket",
+    "description": "Mid-weight washed denim jacket with classic metal buttons and dual chest pockets.",
+    "price": 89,
+    "stock": 18,
+    "category": "fashion",
+    "subCategory": "mens",
+    "brand": "UrbanThread",
+    "images": [
+      "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=800&auto=format&fit=crop"
+    ],
+    "variants": ["M / Indigo", "L / Indigo", "XL / Charcoal"],
+    "rating": 4.6,
+    "numReviews": 0,
+    "isActive": true
+  },
+  {
+    "name": "Linen Wrap Midi Dress",
+    "description": "Lightweight linen-blend wrap dress designed for effortless summer comfort and clean drape.",
+    "price": 74,
+    "stock": 22,
+    "category": "fashion",
+    "subCategory": "womens",
+    "brand": "VeraStyle",
+    "images": [
+      "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800&auto=format&fit=crop"
+    ],
+    "variants": ["S / Olive", "M / Terracotta", "L / Sand"],
+    "rating": 4.7,
+    "numReviews": 0,
+    "isActive": true
+  },
+  {
+    "name": "Minimalist Leather Tote Bag",
+    "description": "Structured vegan-leather tote with padded 14-inch laptop sleeve and magnetic snap closure.",
+    "price": 95,
+    "stock": 3,
+    "category": "fashion",
+    "subCategory": "accessories",
+    "brand": "VeraStyle",
+    "images": [
+      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&auto=format&fit=crop"
+    ],
+    "variants": ["Cognac Tan", "Classic Black"],
+    "rating": 4.8,
+    "numReviews": 0,
+    "isActive": true
+  },
+  {
+    "name": "Barista Pour-Over Kettle",
+    "description": "Precision gooseneck stainless steel kettle with built-in thermometer and matte finish.",
+    "price": 59,
+    "stock": 32,
+    "category": "home",
+    "subCategory": "kitchen",
+    "brand": "HearthCraft",
+    "images": [
+      "https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=800&auto=format&fit=crop"
+    ],
+    "variants": ["900ml Matte Black", "900ml Brushed Steel"],
+    "rating": 4.6,
+    "numReviews": 0,
+    "isActive": true
+  },
+  {
+    "name": "Ceramic Dinnerware Set (12-Piece)",
+    "description": "Hand-glazed stoneware plates and bowls, microwave and dishwasher safe for daily dining.",
+    "price": 119,
+    "stock": 12,
+    "category": "home",
+    "subCategory": "kitchen",
+    "brand": "HearthCraft",
+    "images": [
+      "https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=800&auto=format&fit=crop"
+    ],
+    "variants": ["Speckled Cream", "Slate Blue"],
+    "rating": 4.5,
+    "numReviews": 0,
+    "isActive": true
+  },
+  {
+    "name": "Stride Pro Running Shoes",
+    "description": "Lightweight breathable mesh running shoes with responsive foam cushioning for daily miles.",
+    "price": 135,
+    "stock": 28,
+    "category": "sports",
+    "subCategory": "footwear",
+    "brand": "PaceLab",
+    "images": [
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&auto=format&fit=crop"
+    ],
+    "variants": ["US 8 / Crimson", "US 9 / Crimson", "US 10 / Black", "US 11 / Black"],
+    "rating": 4.7,
+    "numReviews": 0,
+    "isActive": true
+  }
+]
