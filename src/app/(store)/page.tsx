@@ -26,124 +26,146 @@ export default async function HomePage() {
   }
 
   return (
-    <div>
-      {/* Hero */}
-      <section className="bg-gradient-to-br from-slate-900 via-slate-800 to-sky-900 text-white">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+    <div className="bg-[#EAEDED] pb-12">
+      {/* Amazon Hero Banner with bottom fade into #EAEDED */}
+      <section className="relative overflow-hidden bg-gradient-to-r from-[#131921] via-[#232F3E] to-[#0F3D5E] text-white">
+        <div className="mx-auto max-w-[1500px] px-4 pb-32 pt-10 sm:px-6 sm:pb-40 sm:pt-14 lg:px-8">
           <div className="max-w-2xl">
-            <span className="inline-block rounded-full bg-sky-500/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-sky-300">
-              Cash on Delivery Available
+            <span className="inline-block rounded-sm bg-[#FEBD69] px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-[#0F1111]">
+              Great Deals Everyday
             </span>
-            <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
-              Everyday essentials, delivered to your door.
+            <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-5xl">
+              Shop electronics, fashion, home &amp; fitness.
             </h1>
-            <p className="mt-4 text-base text-slate-300 sm:text-lg">
-              Shop curated electronics, fashion, home goods, and fitness gear with simple Cash on
-              Delivery checkout and 7-day easy returns.
+            <p className="mt-3 text-sm text-gray-200 sm:text-base">
+              Fast delivery, Cash on Delivery checkout, and 7-day easy returns on everything you need.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href="/products"
-                className="inline-flex items-center gap-2 rounded-lg bg-sky-500 px-5 py-3 text-sm font-semibold text-white hover:bg-sky-400"
+                className="inline-flex items-center gap-2 rounded-full bg-[#FFD814] px-6 py-2.5 text-sm font-semibold text-[#0F1111] hover:bg-[#F7CA00]"
               >
-                Shop All Products
+                Shop Today&apos;s Deals
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/categories"
-                className="inline-flex items-center rounded-lg border border-slate-600 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-800"
+                className="inline-flex items-center rounded-full border border-gray-400 px-5 py-2.5 text-sm font-medium text-white hover:bg-white/10"
               >
                 Browse Categories
               </Link>
             </div>
           </div>
         </div>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#EAEDED] to-transparent" />
       </section>
 
-      {/* Value Props */}
-      <section className="border-b border-gray-200 bg-gray-50">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-8 sm:grid-cols-3 sm:px-6 lg:px-8">
+      {/* Overlapping 4-Column Category Cards (Signature Amazon Layout) */}
+      <section className="relative z-10 mx-auto -mt-24 max-w-[1500px] px-4 sm:-mt-28 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {categories.slice(0, 4).map((cat, idx) => {
+            const previewProduct = featured[idx] || newest[idx] || featured[0];
+            return (
+              <div
+                key={cat.name}
+                className="flex flex-col justify-between bg-white p-5 shadow-xs"
+              >
+                <div>
+                  <h2 className="text-lg font-bold capitalize text-[#0F1111]">
+                    Deals in {cat.name}
+                  </h2>
+                  <p className="mt-0.5 text-xs text-[#565959]">
+                    {cat.subCategories.length} subcategories available
+                  </p>
+                  {previewProduct && (
+                    <Link
+                      href={`/categories/${cat.name}`}
+                      className="mt-3 block aspect-[4/3] overflow-hidden bg-[#F7F7F7] p-3"
+                    >
+                      <img
+                        src={previewProduct.images[0] || "/images/logo.svg"}
+                        alt={cat.name}
+                        className="h-full w-full object-contain transition-transform duration-300 hover:scale-105"
+                      />
+                    </Link>
+                  )}
+                </div>
+                <Link
+                  href={`/categories/${cat.name}`}
+                  className="mt-4 inline-block text-xs font-medium text-[#007185] hover:text-[#C7511F] hover:underline"
+                >
+                  Shop {cat.name}
+                </Link>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Value Props Strip */}
+      <section className="mx-auto mt-6 max-w-[1500px] px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-4 bg-white p-5 shadow-xs sm:grid-cols-3">
           <div className="flex items-center gap-3">
-            <Truck className="h-8 w-8 text-sky-600" />
+            <Truck className="h-7 w-7 text-[#007185]" />
             <div>
-              <p className="text-sm font-semibold text-gray-900">Free Shipping Over $100</p>
-              <p className="text-xs text-gray-500">Flat $10 delivery below $100</p>
+              <p className="text-sm font-bold text-[#0F1111]">Free Delivery Over $100</p>
+              <p className="text-xs text-[#565959]">Flat $10 shipping below $100</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <ShieldCheck className="h-8 w-8 text-sky-600" />
+            <ShieldCheck className="h-7 w-7 text-[#007185]" />
             <div>
-              <p className="text-sm font-semibold text-gray-900">Cash on Delivery</p>
-              <p className="text-xs text-gray-500">Pay only when your order arrives</p>
+              <p className="text-sm font-bold text-[#0F1111]">Cash on Delivery</p>
+              <p className="text-xs text-[#565959]">Pay safely when your order arrives</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <RotateCcw className="h-8 w-8 text-sky-600" />
+            <RotateCcw className="h-7 w-7 text-[#007185]" />
             <div>
-              <p className="text-sm font-semibold text-gray-900">7-Day Easy Returns</p>
-              <p className="text-xs text-gray-500">Request returns directly from My Orders</p>
+              <p className="text-sm font-bold text-[#0F1111]">7-Day Easy Returns</p>
+              <p className="text-xs text-[#565959]">Request returns from Your Orders</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Categories */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          <h2 className="text-2xl font-bold text-gray-900">Shop by Category</h2>
-          <Link href="/categories" className="text-sm font-medium text-sky-600 hover:text-sky-700">
-            View all
-          </Link>
-        </div>
-        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-          {categories.map((cat) => (
+      {/* Best Sellers */}
+      <section className="mx-auto mt-6 max-w-[1500px] px-4 sm:px-6 lg:px-8">
+        <div className="bg-white p-5 shadow-xs">
+          <div className="flex items-center justify-between border-b border-gray-200 pb-3">
+            <h2 className="text-xl font-bold text-[#0F1111]">Best Sellers</h2>
             <Link
-              key={cat.name}
-              href={`/categories/${cat.name}`}
-              className="rounded-xl border border-gray-200 bg-white p-5 transition-colors hover:border-sky-300 hover:bg-sky-50/40"
+              href="/products?sort=rating"
+              className="text-xs font-medium text-[#007185] hover:text-[#C7511F] hover:underline"
             >
-              <h3 className="text-base font-semibold capitalize text-gray-900">{cat.name}</h3>
-              <p className="mt-1 text-xs text-gray-500">
-                {cat.subCategories.length} subcategories
-              </p>
+              See more
             </Link>
-          ))}
+          </div>
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {featured.map((product) => (
+              <ProductCard key={product._id} product={product} />
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Featured Products */}
-      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          <h2 className="text-2xl font-bold text-gray-900">Featured Products</h2>
-          <Link
-            href="/products?sort=rating"
-            className="text-sm font-medium text-sky-600 hover:text-sky-700"
-          >
-            See all
-          </Link>
-        </div>
-        <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {featured.map((product) => (
-            <ProductCard key={product._id} product={product} />
-          ))}
-        </div>
-      </section>
-
-      {/* New Arrivals */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          <h2 className="text-2xl font-bold text-gray-900">New Arrivals</h2>
-          <Link
-            href="/products?sort=newest"
-            className="text-sm font-medium text-sky-600 hover:text-sky-700"
-          >
-            See all
-          </Link>
-        </div>
-        <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {newest.map((product) => (
-            <ProductCard key={product._id} product={product} />
-          ))}
+      {/* New Releases */}
+      <section className="mx-auto mt-6 max-w-[1500px] px-4 sm:px-6 lg:px-8">
+        <div className="bg-white p-5 shadow-xs">
+          <div className="flex items-center justify-between border-b border-gray-200 pb-3">
+            <h2 className="text-xl font-bold text-[#0F1111]">New Releases</h2>
+            <Link
+              href="/products?sort=newest"
+              className="text-xs font-medium text-[#007185] hover:text-[#C7511F] hover:underline"
+            >
+              See more
+            </Link>
+          </div>
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {newest.map((product) => (
+              <ProductCard key={product._id} product={product} />
+            ))}
+          </div>
         </div>
       </section>
     </div>

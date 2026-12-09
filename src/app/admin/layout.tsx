@@ -10,6 +10,7 @@ import {
   ShieldAlert,
 } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth-helpers";
+import { AdminLogoutButton } from "@/components/admin/AdminLogoutButton";
 
 const ADMIN_LINKS = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
@@ -51,7 +52,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <aside className="hidden w-64 flex-col bg-slate-900 text-slate-200 md:flex">
         <div className="flex h-16 items-center justify-between border-b border-slate-800 px-6">
           <Link href="/admin" className="text-lg font-bold tracking-tight text-white">
-            ShopNext <span className="text-sky-400">Admin</span>
+            Amazon <span className="text-[#FF9900]">Admin</span>
           </Link>
         </div>
 
@@ -71,7 +72,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           })}
         </nav>
 
-        <div className="border-t border-slate-800 p-4">
+        <div className="space-y-2 border-t border-slate-800 p-4">
           <Link
             href="/"
             className="flex items-center gap-2 rounded-lg bg-slate-800 px-3 py-2 text-xs font-medium text-slate-200 hover:bg-slate-700"
@@ -79,6 +80,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             <Store className="h-4 w-4 text-sky-400" />
             View Storefront
           </Link>
+          <AdminLogoutButton variant="sidebar" />
         </div>
       </aside>
 
@@ -86,7 +88,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <div className="flex flex-1 flex-col">
         <header className="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-6">
           <div className="flex items-center gap-4">
-            <span className="text-sm font-semibold text-slate-800 md:hidden">ShopNext Admin</span>
+            <span className="text-sm font-semibold text-slate-800 md:hidden">Amazon Admin</span>
             <nav className="flex items-center gap-3 text-xs font-medium md:hidden">
               {ADMIN_LINKS.map((l) => (
                 <Link key={l.href} href={l.href} className="text-slate-600 hover:text-sky-600">
@@ -105,6 +107,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             >
               Storefront
             </Link>
+            <AdminLogoutButton variant="header" />
           </div>
         </header>
 

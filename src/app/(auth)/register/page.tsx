@@ -26,33 +26,33 @@ export default function RegisterPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-900">Create Account</h1>
-      <p className="mt-1 text-sm text-gray-600">Join ShopNext for fast COD checkout.</p>
+      <h1 className="text-2xl font-medium text-[#0F1111]">Create account</h1>
 
-      <form action={formAction} className="mt-6 space-y-4">
+      <form action={formAction} className="mt-4 space-y-3.5">
         <div>
-          <label htmlFor="reg-name" className="block text-sm font-medium text-gray-700">
-            Full Name
+          <label htmlFor="reg-name" className="block text-xs font-bold text-[#0F1111]">
+            Your name
           </label>
           <input
             id="reg-name"
             name="name"
             type="text"
             required
+            placeholder="First and last name"
             value={values.name}
             onChange={(e) => setValues((v) => ({ ...v, name: e.target.value }))}
             aria-describedby={state.fieldErrors?.name ? "reg-name-error" : undefined}
-            className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none"
+            className="mt-1 w-full rounded-sm border border-gray-400 px-3 py-1.5 text-sm focus:border-[#E77600] focus:outline-none focus:ring-2 focus:ring-[#F3A847]/40"
           />
           {state.fieldErrors?.name && (
-            <p id="reg-name-error" role="alert" className="mt-1 text-xs text-red-600">
+            <p id="reg-name-error" role="alert" className="mt-1 text-xs text-[#B12704]">
               {state.fieldErrors.name[0]}
             </p>
           )}
         </div>
 
         <div>
-          <label htmlFor="reg-email" className="block text-sm font-medium text-gray-700">
+          <label htmlFor="reg-email" className="block text-xs font-bold text-[#0F1111]">
             Email
           </label>
           <input
@@ -63,17 +63,17 @@ export default function RegisterPage() {
             value={values.email}
             onChange={(e) => setValues((v) => ({ ...v, email: e.target.value }))}
             aria-describedby={state.fieldErrors?.email ? "reg-email-error" : undefined}
-            className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none"
+            className="mt-1 w-full rounded-sm border border-gray-400 px-3 py-1.5 text-sm focus:border-[#E77600] focus:outline-none focus:ring-2 focus:ring-[#F3A847]/40"
           />
           {state.fieldErrors?.email && (
-            <p id="reg-email-error" role="alert" className="mt-1 text-xs text-red-600">
+            <p id="reg-email-error" role="alert" className="mt-1 text-xs text-[#B12704]">
               {state.fieldErrors.email[0]}
             </p>
           )}
         </div>
 
         <div>
-          <label htmlFor="reg-password" className="block text-sm font-medium text-gray-700">
+          <label htmlFor="reg-password" className="block text-xs font-bold text-[#0F1111]">
             Password
           </label>
           <input
@@ -82,21 +82,22 @@ export default function RegisterPage() {
             type="password"
             required
             minLength={6}
+            placeholder="At least 6 characters"
             value={values.password}
             onChange={(e) => setValues((v) => ({ ...v, password: e.target.value }))}
             aria-describedby={state.fieldErrors?.password ? "reg-password-error" : undefined}
-            className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none"
+            className="mt-1 w-full rounded-sm border border-gray-400 px-3 py-1.5 text-sm focus:border-[#E77600] focus:outline-none focus:ring-2 focus:ring-[#F3A847]/40"
           />
           {state.fieldErrors?.password && (
-            <p id="reg-password-error" role="alert" className="mt-1 text-xs text-red-600">
+            <p id="reg-password-error" role="alert" className="mt-1 text-xs text-[#B12704]">
               {state.fieldErrors.password[0]}
             </p>
           )}
         </div>
 
         <div>
-          <label htmlFor="reg-confirm" className="block text-sm font-medium text-gray-700">
-            Confirm Password
+          <label htmlFor="reg-confirm" className="block text-xs font-bold text-[#0F1111]">
+            Re-enter password
           </label>
           <input
             id="reg-confirm"
@@ -107,10 +108,10 @@ export default function RegisterPage() {
             value={values.confirmPassword}
             onChange={(e) => setValues((v) => ({ ...v, confirmPassword: e.target.value }))}
             aria-describedby={state.fieldErrors?.confirmPassword ? "reg-confirm-error" : undefined}
-            className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none"
+            className="mt-1 w-full rounded-sm border border-gray-400 px-3 py-1.5 text-sm focus:border-[#E77600] focus:outline-none focus:ring-2 focus:ring-[#F3A847]/40"
           />
           {state.fieldErrors?.confirmPassword && (
-            <p id="reg-confirm-error" role="alert" className="mt-1 text-xs text-red-600">
+            <p id="reg-confirm-error" role="alert" className="mt-1 text-xs text-[#B12704]">
               {state.fieldErrors.confirmPassword[0]}
             </p>
           )}
@@ -119,9 +120,7 @@ export default function RegisterPage() {
         {state.message && (
           <p
             role="alert"
-            className={`text-sm font-medium ${
-              state.success ? "text-emerald-600" : "text-red-600"
-            }`}
+            className={`text-xs font-medium ${state.success ? "text-[#007600]" : "text-[#B12704]"}`}
           >
             {state.message}
           </p>
@@ -130,18 +129,18 @@ export default function RegisterPage() {
         <button
           type="submit"
           disabled={isPending}
-          className="w-full rounded-lg bg-sky-600 py-2.5 text-sm font-semibold text-white hover:bg-sky-700 disabled:opacity-50"
+          className="w-full rounded-lg bg-[#FFD814] py-2 text-sm font-medium text-[#0F1111] shadow-xs hover:bg-[#F7CA00] disabled:opacity-50"
         >
-          {isPending ? "Creating account..." : "Create Account"}
+          {isPending ? "Creating account..." : "Continue"}
         </button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-gray-600">
+      <div className="mt-5 border-t border-gray-200 pt-4 text-xs text-[#0F1111]">
         Already have an account?{" "}
-        <Link href="/login" className="font-medium text-sky-600 hover:text-sky-700">
+        <Link href="/login" className="font-medium text-[#007185] hover:text-[#C7511F] hover:underline">
           Sign in
         </Link>
-      </p>
+      </div>
     </div>
   );
 }

@@ -4,12 +4,22 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Trash2, Heart } from "lucide-react";
 import { useWishlistStore } from "@/lib/stores/wishlist.store";
+import { removeWishlistAction } from "@/actions/wishlist.actions";
 import type { ProductDTO } from "@/types";
 
 export default function WishlistPage() {
   const hasHydrated = useWishlistStore((s) => s.hasHydrated);
   const productIds = useWishlistStore((s) => s.productIds);
   const removeWishlist = useWishlistStore((s) => s.removeWishlist);
+  const setProductIds = useWishlistStore((s) => s.setProductIds);
+
+  const handleRemove = async (productId: string) => {
+    removeWishlist(productId);
+    const res = await removeWishlistAction(productId);
+    if (res.success) {
+      setProductIds(res.productIds);
+    }
+  };
 
   const [products, setProducts] = useState<ProductDTO[]>([]);
   const [loading, setLoading] = useState(true);
@@ -85,7 +95,7 @@ export default function WishlistPage() {
               </div>
               <button
                 type="button"
-                onClick={() => removeWishlist(product._id)}
+                onClick={() => handleRemove(product._id)}
                 aria-label="Remove from wishlist"
                 className="rounded-lg p-2 text-gray-400 hover:bg-red-50 hover:text-red-600"
               >

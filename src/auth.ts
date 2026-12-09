@@ -1,6 +1,5 @@
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
-import Google from "next-auth/providers/google";
 import bcrypt from "bcryptjs";
 import { connectToDatabase } from "@/lib/mongodb";
 import { User } from "@/models/User";
@@ -14,10 +13,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     signIn: "/login",
   },
   providers: [
-    Google({
-      clientId: process.env.AUTH_GOOGLE_ID ?? "",
-      clientSecret: process.env.AUTH_GOOGLE_SECRET ?? "",
-    }),
     Credentials({
       name: "Credentials",
       credentials: {
@@ -46,24 +41,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     }),
   ],
   callbacks: {
-    async signIn({ user, account }) {
-      if (account?.provider === "google" && user.email) {
-        await connectToDatabase();
-        const email = user.email.toLowerCase();
-        let dbUser = await User.findOne({ email });
-        if (!dbUser) {
-          dbUser = await User.create({
-            name: user.name || email.split("@")[0],
-            email,
-            image: user.image || undefined,
-            role: "USER",
-          });
-        }
-        user.id = String(dbUser._id);
-        user.role = dbUser.role;
-      }
-      return true;
-    },
     async jwt({ token, user }) {
       if (user) {
         token.id = user.id;

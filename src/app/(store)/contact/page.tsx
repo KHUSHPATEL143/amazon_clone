@@ -7,7 +7,7 @@ export default function ContactPage() {
       </p>
       <div className="mt-6 rounded-xl border border-gray-200 bg-gray-50 p-6 text-sm text-gray-700 space-y-2">
         <p>
-          <strong>Email:</strong> support@shopnext.com
+          <strong>Email:</strong> support@amazon.clone
         </p>
         <p>
           <strong>Hours:</strong> Monday – Saturday, 9:00 AM – 6:00 PM

@@ -39,12 +39,11 @@ function LoginForm() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-900">Sign In</h1>
-      <p className="mt-1 text-sm text-gray-600">Welcome back to ShopNext.</p>
+      <h1 className="text-2xl font-medium text-[#0F1111]">Sign in</h1>
 
-      <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+      <form onSubmit={handleSubmit} className="mt-4 space-y-4">
         <div>
-          <label htmlFor="login-email" className="block text-sm font-medium text-gray-700">
+          <label htmlFor="login-email" className="block text-xs font-bold text-[#0F1111]">
             Email
           </label>
           <input
@@ -53,12 +52,12 @@ function LoginForm() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none"
+            className="mt-1 w-full rounded-sm border border-gray-400 px-3 py-1.5 text-sm focus:border-[#E77600] focus:outline-none focus:ring-2 focus:ring-[#F3A847]/40"
           />
         </div>
 
         <div>
-          <label htmlFor="login-password" className="block text-sm font-medium text-gray-700">
+          <label htmlFor="login-password" className="block text-xs font-bold text-[#0F1111]">
             Password
           </label>
           <input
@@ -68,12 +67,12 @@ function LoginForm() {
             minLength={6}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none"
+            className="mt-1 w-full rounded-sm border border-gray-400 px-3 py-1.5 text-sm focus:border-[#E77600] focus:outline-none focus:ring-2 focus:ring-[#F3A847]/40"
           />
         </div>
 
         {error && (
-          <p role="alert" className="text-sm font-medium text-red-600">
+          <p role="alert" className="text-xs font-medium text-[#B12704]">
             {error}
           </p>
         )}
@@ -81,32 +80,21 @@ function LoginForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-lg bg-sky-600 py-2.5 text-sm font-semibold text-white hover:bg-sky-700 disabled:opacity-50"
+          className="w-full rounded-lg bg-[#FFD814] py-2 text-sm font-medium text-[#0F1111] shadow-xs hover:bg-[#F7CA00] disabled:opacity-50"
         >
-          {loading ? "Signing in..." : "Sign In"}
+          {loading ? "Signing in..." : "Sign in"}
         </button>
       </form>
 
-      <div className="my-5 flex items-center gap-3">
-        <hr className="flex-1 border-gray-200" />
-        <span className="text-xs text-gray-400">OR</span>
-        <hr className="flex-1 border-gray-200" />
-      </div>
-
-      <button
-        type="button"
-        onClick={() => signIn("google", { callbackUrl })}
-        className="w-full rounded-lg border border-gray-300 bg-white py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
-      >
-        Continue with Google
-      </button>
-
-      <p className="mt-6 text-center text-sm text-gray-600">
-        Don&apos;t have an account?{" "}
-        <Link href="/register" className="font-medium text-sky-600 hover:text-sky-700">
-          Create one
+      <div className="mt-6 border-t border-gray-200 pt-4 text-center">
+        <p className="mb-2 text-xs text-[#565959]">New to Amazon?</p>
+        <Link
+          href="/register"
+          className="block w-full rounded-lg border border-gray-300 bg-[#F0F2F2] py-1.5 text-xs font-medium text-[#0F1111] shadow-xs hover:bg-gray-200"
+        >
+          Create your Amazon account
         </Link>
-      </p>
+      </div>
     </div>
   );
 }

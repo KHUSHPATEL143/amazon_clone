@@ -1,12 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { ShoppingBag, Check, Minus, Plus } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
+import { ShoppingCart, Check, Minus, Plus, Lock, Zap } from "lucide-react";
 import { useSyncedCart } from "@/hooks/useSyncedCart";
 import { WishlistButton } from "@/components/store/WishlistButton";
 import type { ProductDTO } from "@/types";
 
 export function ProductDetailsClient({ product }: { product: ProductDTO }) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const { status } = useSession();
+
   const variants = product.variants.length > 0 ? product.variants : ["Standard"];
   const [selectedVariant, setSelectedVariant] = useState(variants[0]);
   const [quantity, setQuantity] = useState(1);
@@ -15,38 +21,56 @@ export function ProductDetailsClient({ product }: { product: ProductDTO }) {
   const { addItem } = useSyncedCart();
   const isOutOfStock = product.stock <= 0;
 
+  const requireAuthOrRun = (action: () => void) => {
+    if (isOutOfStock || status === "loading") return;
+    if (status !== "authenticated") {
+      router.push(`/login?callbackUrl=${encodeURIComponent(pathname || `/products/${product._id}`)}`);
+      return;
+    }
+    action();
+  };
+
+  const buildCartItem = () => ({
+    productId: product._id,
+    name: product.name,
+    price: product.price,
+    image: product.images[0] || "/images/logo.svg",
+    variant: selectedVariant,
+    stock: product.stock,
+  });
+
   const handleAddToCart = () => {
-    if (isOutOfStock) return;
-    addItem(
-      {
-        productId: product._id,
-        name: product.name,
-        price: product.price,
-        image: product.images[0] || "/images/logo.svg",
-        variant: selectedVariant,
-        stock: product.stock,
-      },
-      quantity
-    );
-    setAdded(true);
-    setTimeout(() => setAdded(false), 1800);
+    requireAuthOrRun(() => {
+      addItem(buildCartItem(), quantity);
+      setAdded(true);
+      setTimeout(() => setAdded(false), 1800);
+    });
+  };
+
+  const handleBuyNow = () => {
+    requireAuthOrRun(() => {
+      addItem(buildCartItem(), quantity);
+      router.push("/checkout");
+    });
   };
 
   return (
-    <div className="mt-6 space-y-5">
+    <div className="space-y-4">
       {/* Variant Selector */}
       <div>
-        <label className="block text-sm font-medium text-gray-700">Select Option</label>
-        <div className="mt-2 flex flex-wrap gap-2">
+        <label className="block text-xs font-bold text-[#0F1111]">
+          Style / Option: <span className="font-normal text-[#565959]">{selectedVariant}</span>
+        </label>
+        <div className="mt-1.5 flex flex-wrap gap-2">
           {variants.map((variant) => (
             <button
               key={variant}
               type="button"
               onClick={() => setSelectedVariant(variant)}
-              className={`rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors ${
+              className={`rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
                 selectedVariant === variant
-                  ? "border-sky-600 bg-sky-50 text-sky-700"
-                  : "border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
+                  ? "border-[#E77600] bg-[#FEF8F2] font-bold text-[#0F1111] ring-1 ring-[#E77600]"
+                  : "border-gray-300 bg-white text-[#0F1111] hover:bg-gray-50"
               }`}
             >
               {variant}
@@ -57,51 +81,70 @@ export function ProductDetailsClient({ product }: { product: ProductDTO }) {
 
       {/* Quantity Selector */}
       <div>
-        <label className="block text-sm font-medium text-gray-700">Quantity</label>
-        <div className="mt-2 inline-flex items-center rounded-lg border border-gray-300">
+        <label className="block text-xs font-bold text-[#0F1111]">Quantity</label>
+        <div className="mt-1.5 inline-flex items-center rounded-md border border-gray-300 bg-[#F0F2F2]">
           <button
             type="button"
             disabled={isOutOfStock || quantity <= 1}
             onClick={() => setQuantity((q) => Math.max(1, q - 1))}
             aria-label="Decrease quantity"
-            className="p-2.5 text-gray-600 hover:bg-gray-50 disabled:opacity-40"
+            className="p-2 text-[#0F1111] hover:bg-gray-200 disabled:opacity-40"
           >
-            <Minus className="h-4 w-4" />
+            <Minus className="h-3.5 w-3.5" />
           </button>
-          <span className="min-w-10 text-center text-sm font-semibold">{quantity}</span>
+          <span className="min-w-9 bg-white py-1.5 text-center text-xs font-semibold">
+            {quantity}
+          </span>
           <button
             type="button"
             disabled={isOutOfStock || quantity >= product.stock}
             onClick={() => setQuantity((q) => Math.min(product.stock, q + 1))}
             aria-label="Increase quantity"
-            className="p-2.5 text-gray-600 hover:bg-gray-50 disabled:opacity-40"
+            className="p-2 text-[#0F1111] hover:bg-gray-200 disabled:opacity-40"
           >
-            <Plus className="h-4 w-4" />
+            <Plus className="h-3.5 w-3.5" />
           </button>
         </div>
       </div>
 
-      {/* Actions */}
-      <div className="flex flex-wrap items-center gap-3 pt-2">
+      {/* Amazon Buy Box Buttons */}
+      <div className="space-y-2.5 pt-1">
         <button
           type="button"
           disabled={isOutOfStock}
           onClick={handleAddToCart}
-          className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-sky-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-sky-700 disabled:cursor-not-allowed disabled:bg-gray-300"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FFD814] px-5 py-2.5 text-sm font-medium text-[#0F1111] shadow-xs transition-colors hover:bg-[#F7CA00] disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-500"
         >
           {added ? (
             <>
-              <Check className="h-4 w-4" />
+              <Check className="h-4 w-4 text-[#007600]" />
               Added to Cart
             </>
           ) : (
             <>
-              <ShoppingBag className="h-4 w-4" />
-              {isOutOfStock ? "Out of Stock" : "Add to Cart"}
+              <ShoppingCart className="h-4 w-4" />
+              {isOutOfStock ? "Currently unavailable" : "Add to Cart"}
             </>
           )}
         </button>
 
+        <button
+          type="button"
+          disabled={isOutOfStock}
+          onClick={handleBuyNow}
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FFA41C] px-5 py-2.5 text-sm font-medium text-[#0F1111] shadow-xs transition-colors hover:bg-[#FA8900] disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-500"
+        >
+          <Zap className="h-4 w-4" />
+          Buy Now
+        </button>
+      </div>
+
+      <div className="flex items-center gap-1.5 text-xs text-[#565959]">
+        <Lock className="h-3.5 w-3.5" />
+        <span>Secure transaction · Cash on Delivery</span>
+      </div>
+
+      <div className="border-t border-gray-200 pt-3">
         <WishlistButton productId={product._id} showLabel />
       </div>
     </div>

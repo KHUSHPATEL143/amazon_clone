@@ -7,6 +7,8 @@ interface WishlistState {
   productIds: string[];
   hasHydrated: boolean;
   setHasHydrated: (value: boolean) => void;
+  setProductIds: (productIds: string[]) => void;
+  clearWishlist: () => void;
   addWishlist: (productId: string) => void;
   removeWishlist: (productId: string) => void;
   toggleWishlist: (productId: string) => void;
@@ -19,6 +21,8 @@ export const useWishlistStore = create<WishlistState>()(
       productIds: [],
       hasHydrated: false,
       setHasHydrated: (value) => set({ hasHydrated: value }),
+      setProductIds: (productIds) => set({ productIds }),
+      clearWishlist: () => set({ productIds: [] }),
 
       addWishlist: (productId) => {
         if (!get().productIds.includes(productId)) {
@@ -43,7 +47,7 @@ export const useWishlistStore = create<WishlistState>()(
       isWishlisted: (productId) => get().productIds.includes(productId),
     }),
     {
-      name: "shopnext-wishlist",
+      name: "amazon-wishlist",
       partialize: (state) => ({ productIds: state.productIds }),
       onRehydrateStorage: () => (state) => {
         state?.setHasHydrated(true);

@@ -5,8 +5,8 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  title: "ShopNext | Modern E-Commerce Store",
-  description: "Full-stack Next.js e-commerce web app with storefront and admin panel.",
+  title: "Amazon.com. Spend less. Smile more.",
+  description: "Online shopping from the earth's biggest selection of electronics, fashion, home & fitness.",
 };
 
 export default function RootLayout({
@@ -16,7 +16,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-white text-gray-900">
+      <body className="min-h-full flex flex-col bg-[#EAEDED] text-[#0F1111]">
         <Providers>
           <Navbar />
           <main className="flex-1">{children}</main>
