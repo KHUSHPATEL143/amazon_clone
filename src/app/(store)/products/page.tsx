@@ -3,7 +3,7 @@ import { listProducts } from "@/lib/services/product.service";
 import { ProductCard } from "@/components/store/ProductCard";
 import { ProductsToolbar } from "@/components/store/ProductsToolbar";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 interface ProductsPageProps {
   searchParams: Promise<{

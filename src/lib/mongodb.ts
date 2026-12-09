@@ -31,7 +31,7 @@ export async function connectToDatabase(): Promise<typeof mongoose> {
   }
 
   if (!cached.promise) {
-    if (mongoUri.startsWith("mongodb+srv://")) {
+    if (process.platform === "win32" && mongoUri.startsWith("mongodb+srv://")) {
       dns.setServers(["8.8.8.8", "1.1.1.1"]);
     }
     cached.promise = mongoose.connect(mongoUri, {

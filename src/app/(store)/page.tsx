@@ -3,7 +3,7 @@ import { ArrowRight, ShieldCheck, Truck, RotateCcw } from "lucide-react";
 import { getFilterOptions, listProducts } from "@/lib/services/product.service";
 import { ProductCard } from "@/components/store/ProductCard";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   let featured: Awaited<ReturnType<typeof listProducts>>["products"] = [];
