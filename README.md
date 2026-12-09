@@ -1,6 +1,6 @@
-# ShopNext — Full-Stack Next.js E-Commerce Web App
+# Amazon Clone — Full-Stack Next.js E-Commerce Web App
 
-A full-stack e-commerce storefront and admin panel built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **MongoDB + Mongoose**, **Auth.js**, **Zustand**, **React Hook Form**, and **Zod**.
+A full-stack Amazon-style e-commerce storefront and admin panel built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **MongoDB + Mongoose**, **Auth.js**, **Zustand**, **React Hook Form**, and **Zod**.
 
 ---
 
@@ -27,7 +27,7 @@ A full-stack e-commerce storefront and admin panel built with **Next.js (App Rou
 
 - **Framework:** Next.js (App Router), TypeScript, Tailwind CSS
 - **Database:** MongoDB with Mongoose
-- **Authentication:** Auth.js (`next-auth` v5) — Credentials + Google
+- **Authentication:** Auth.js (`next-auth` v5) — Credentials with `bcryptjs` password hashing
 - **Client State:** Zustand (`persist` middleware)
 - **Forms & Validation:** React Hook Form, Zod, Server Actions, Route Handlers
 
@@ -45,8 +45,6 @@ Copy `.env.example` to `.env.local` and fill in your values:
 ```env
 MONGODB_URI=mongodb://127.0.0.1:27017/nextjs-ecommerce
 AUTH_SECRET=replace-with-a-random-secret
-AUTH_GOOGLE_ID=your-google-client-id
-AUTH_GOOGLE_SECRET=your-google-client-secret
 ```
 
 ### 3. Seed the Database
